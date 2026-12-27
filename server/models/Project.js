@@ -7,6 +7,8 @@ const projectSchema = new mongoose.Schema(
     html: { type: String, required: true },
     isPublic: { type: Boolean, default: false },
     history: [{ html: String, instruction: String }],
+   title: { type: String, trim: true, maxlength: 60 },
+    
   },
   { timestamps: true }
 );
