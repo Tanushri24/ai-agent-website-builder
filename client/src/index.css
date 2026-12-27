@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root { --bg:#f7f4ee; --surface:#fffdf9; --ink:#171512; --muted:#625c53; --line:#ded8cc; --accent:#c4391c; --on-accent:#ffffff; --danger:#b42318; color-scheme:light; }
+.dark { --bg:#131211; --surface:#1d1b19; --ink:#f4f0e8; --muted:#ada599; --line:#35312c; --accent:#ff8566; --on-accent:#220b04; --danger:#ff9b90; color-scheme:dark; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Sora", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 48px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 48px 100%, var(--bg);
+  color: var(--ink); font-family: var(--font-sans); min-height: 100dvh;
+}
+h1, h2, h3 { letter-spacing: -0.035em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@layer components {
+  .field { @apply w-full rounded-lg border border-line bg-surface px-4 py-3 text-ink focus:border-accent; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ink bg-accent px-5 py-2.5 font-bold text-on-accent transition hover:-translate-y-0.5 disabled:opacity-50; box-shadow: 3px 3px 0 var(--ink); }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 font-medium hover:border-ink disabled:opacity-50; }
+  .card { @apply rounded-xl border-2 border-ink bg-surface p-6; box-shadow: 5px 5px 0 var(--ink); }
+  .pop { animation: pop .5s ease-out both; }
+}
+header .btn-ghost { background: #ffffff; color: #171512; }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
