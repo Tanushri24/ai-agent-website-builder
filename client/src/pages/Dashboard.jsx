@@ -7,7 +7,7 @@ import ProjectActions from "../components/ProjectActions";
 import PublishButton from "../components/PublishButton";
 import ChatEditor from "../components/ChatEditor";
 import ProjectItem from "../components/ProjectItem";
-
+import { templates } from "../templates";
 const widths = { Desktop: "100%", Tablet: "768px", Mobile: "375px" };
 const ideas = [
   "A portfolio for a photographer",
@@ -209,15 +209,20 @@ export default function Dashboard() {
                 <Sparkles size={18} className={busy ? "animate-spin" : ""} />
                 {busy ? "Building your website…" : "Generate website"}
               </button>
-              <h2 className="mt-6 text-sm font-bold text-muted">Try an idea</h2>
-              <div className="mt-2 flex flex-col gap-2">
-                {ideas.map((idea) => (
+              <h2 className="mt-6 text-sm font-bold text-muted">
+                Start from a template
+              </h2>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {templates.map((t) => (
                   <button
-                    key={idea}
-                    className="btn-ghost !justify-start text-left text-sm"
-                    onClick={() => setPrompt(idea)}
+                    key={t.name}
+                    onClick={() => setPrompt(t.prompt)}
+                    className="btn-ghost !flex-col !py-4 text-sm"
                   >
-                    {idea}
+                    <span className="text-2xl" aria-hidden="true">
+                      {t.icon}
+                    </span>
+                    {t.name}
                   </button>
                 ))}
               </div>
