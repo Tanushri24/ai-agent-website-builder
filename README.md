@@ -2,7 +2,7 @@
 
 Describe a website in a sentence, let AI build it, then refine it by chatting. Built with the MERN stack and the Gemini API.
 
-**Live demo:** https://YOUR-APP.vercel.app
+**Live demo:** https://ai-agent-website-builder-ten.vercel.app/
 The backend runs on a free server, so the first request after a break can take about a minute.
 
 ## Features
